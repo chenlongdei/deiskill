@@ -19,11 +19,14 @@ def die(msg, code=1):
 
 
 def config():
-    p = SKILL / "config.json"
+    """config.example.json ← config.json ← 剪辑素材包（config 里路径不存在的字体、模型用素材包补，见 media_kit.py）。"""
     base = json.loads((SKILL / "config.example.json").read_text(encoding="utf-8"))
+    p = SKILL / "config.json"
     if p.is_file():
         base.update(json.loads(p.read_text(encoding="utf-8")))
-    return base
+    sys.path.insert(0, str(SKILL / "scripts"))
+    from media_kit import apply_kit
+    return apply_kit(base)
 
 
 def expand(p):

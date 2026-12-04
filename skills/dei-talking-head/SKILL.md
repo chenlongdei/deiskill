@@ -37,6 +37,7 @@ metadata:
 13. **素材都要能商用，且不强制付费账号**：图标 IconPark（随 Skill 附带）、空镜和音乐 Mixkit、音效默认 Mixkit 免费音效（配了 ElevenLabs key 才用它生成）或用户自己的可商用库。「仅供学习交流」的素材不进成品。
 14. **剪完要听审。** 我只能抽帧看画面、转写听文字，听不到真实的声音。成片交给能听音频的模型（默认 Gemini，经 `agy`）按 30 秒一段审；**第一次上传前先问用户**；它的每一条都回原片核实再改。
 15. **不碰原片，不覆盖旧版。** 每次出片换新文件名（v1、v2…）。
+16. **换电脑、换 Agent 也要剪出一样的质量。** 开剪前 `doctor.py` 必须通过：字体、large 转写模型、配乐库、Gemini 听审是「质量项」，缺了能跑但成片会变差（用户在另一台电脑用 Codex 剪出来「老垃圾」就是这么来的），**不许悄悄降级**——要么补齐（插上剪辑素材包所在的盘），要么用户明确同意后 `--lite`，并在交付时说清哪里变差。出片前 `render.py` 自动跑 `gate.py`，流程里的交接件（用户确认、画面方案、查重、关键帧、配乐、混音、刀口核对）缺一样就不渲染；不要绕过它，也不要替用户在 `confirmed` 里填字。
 
 ## 流程
 
@@ -44,7 +45,9 @@ metadata:
 
 ### Step 0 准备
 
-- `python3 scripts/doctor.py`，缺什么按 `references/setup.md` 给安装命令，**用户同意后再装**。
+- `python3 scripts/doctor.py`，**通过才往下走**（退出码 0）。❌ 是必需项，🟠 是质量项（字体、large 模型、配乐库、听审）。缺什么按 `references/setup.md` 给安装命令，**用户同意后再装**；字体、模型、配乐都在「剪辑素材包」里，先问用户那块盘有没有插上（`references/setup.md`「剪辑素材包」）。用户明确说这台电脑先凑合剪，才用 `--lite`。
+- 在 Codex 等带沙箱的 Agent 里：HyperFrames（npx）、Mixkit 下载、`agy` 都要联网，跑之前请用户放开网络权限，不要因为被拦就跳过这些步骤。
+- `new.py` 会打印「样片」文件夹：用户认可过的成片关键帧和改版记录。开工前看一眼，知道要达到什么水准（只对比水准，不照抄结构和顺序）。
 - 用户还没录的，先讲录的规矩（method.md 第 0 节：说错停 2 秒、从句首重说；演示时嘴上说一句「看这里」）。
 - 一次问清：原片在哪；工程放哪（这件事已有项目文件夹就放它下面；没有就 `python3 scripts/dei_workspace.py where` 的 `output` 下 `口播剪辑/YYYY-MM-DD_HHMM_主题/`）；口播里有哪些专有名词（产品名、英文词）。
 - 读 `references/method.md`。用户给了对标视频的，先看它的节奏、字幕和图解。
@@ -57,7 +60,7 @@ metadata:
 
 ### Step 2 删改清单（用户确认）
 
-读完整逐字稿，按 method.md 第 2 节改 `plan.json`：`keep`（保留段 + 内容）、`cut`（删掉的段 + 理由）、`caption_fixes`（转写错字）、`keywords`（字幕高亮词）。下刀前对拿不准的接缝跑 `probe.py`。把删改清单讲给用户听，**确认后再剪**。
+读完整逐字稿，按 method.md 第 2 节改 `plan.json`：`keep`（保留段 + 内容）、`cut`（删掉的段 + 理由）、`caption_fixes`（转写错字）、`keywords`（字幕高亮词）。下刀前对拿不准的接缝跑 `probe.py`。把删改清单讲给用户听，**确认后再剪**；确认后在 `plan.json` 写 `"confirmed": "日期 + 用户原话"`（gate.py 查这一项；用户没说确认就不填）。
 
 ### Step 3 剪
 
@@ -67,7 +70,7 @@ metadata:
 
 1. **先写 `画面方案.md`**（按 `references/scenes.md`「先定画面方案」）：逐段写口播在讲什么类型（框架 / 清单 / 对比 / 因果 / 反例 / 数字 / 故事 / 观点 / 金句）、选哪种版式和图解写法、为什么。从内容里找这条独有的画面（讲「窄人群」就画一个圈越缩越小，不套通用的左右对比卡）。给用户看一眼再写代码。
 2. 照方案写 `scenes.py`。`scenes_example.py` 只当函数用法的参考，**不复制它的结构、位置和顺序**。时间优先用 `W("口播里的字")`。
-3. `python3 scripts/variety.py <工程> [--with <上一条工程>]`：和最近几条、和示例比版式序列、开头钩子和写法，报 ⚠ 就回方案里换。用户点名风格（如「参考苹果」）时，用 `colors`、`caption_style`、`EXTRA_CSS` 换整套气质（scenes.md「换风格」）。
+3. `python3 scripts/variety.py <工程> [--with <上一条工程>]`（结果写进 `work/variety.json`，gate 要求没有 ⚠；用户明确要和上一条统一风格时，在 plan.json 的 `gate_skip` 写明原话）：和最近几条、和示例比版式序列、开头钩子和写法，报 ⚠ 就回方案里换。用户点名风格（如「参考苹果」）时，用 `colors`、`caption_style`、`EXTRA_CSS` 换整套气质（scenes.md「换风格」）。
 4. 用到的品牌 logo 放 `hf/assets/logos/`（官方素材或 theSVG）；升华的句子要垫空镜的，从 Mixkit 下可商用的竖版素材放 `hf/assets/broll/`，在 scenes.py 里用 `broll()`。
 5. `python3 scripts/build.py <工程> --snap auto` 出关键帧（首帧 + 每段画面各一张；也可以写秒数 `--snap 3,36,82`），逐张看：字有没有挡脸、出画、挤在一起（有没有呼吸感），对比看不看得懂。改到满意。
 
@@ -76,7 +79,7 @@ metadata:
 1. 配乐：按这条的调性（讲解 / 故事 / 教程 / 观点 / 号召）从用户的配乐库或 Mixkit 挑 3–5 首明亮的大调曲子给用户选（选曲规则见 method.md 第 6 节），路径写进 `plan.json` 的 `bgm`；嫌配乐小改 `bgm_lu`（12 更响、16 更轻）。
 2. `python3 scripts/sfx.py <工程>`（补齐音效；没有 ElevenLabs key 自动用 Mixkit 免费音效）→ `python3 scripts/mix.py <工程>`。
 3. 渲染前用 `npx --yes hyperframes@<版本> preview` 开预览，告诉用户可以在浏览器里看、拖时间轴。
-4. `python3 scripts/render.py <工程> --name 口播_v1 --open`。
+4. `python3 scripts/gate.py <工程>` 全绿 → `python3 scripts/render.py <工程> --name 口播_v1 --open`（render 会再查一遍，有 ❌ 就停；每次出片记进 `交付记录.md`）。把关键帧拼图和样片放在一起看一眼，差距明显就先改再交。
 5. 用户要在剪映里手改时：`python3 scripts/export.py <工程> --name 口播_v1` → `交接/`（字幕.srt、图层.mov、分开的素材、剪映草稿）。草稿打不开就用前三样手动拼。
 
 ### Step 6 听审、核实、修改
@@ -103,8 +106,8 @@ metadata:
 ## 缺少信息时
 
 - 没有 ElevenLabs key：`sfx.py` 自动用 Mixkit 免费可商用音效（运行时下载，不需要账号）；也可以把用户自己的可商用音效同名 wav 放进 `work/sfx/`。
-- 没有 `agy`：跳过 Step 6 的模型听审，请用户戴耳机逐刀听，重点听刀口核对里列出的位置。
-- 没配字体：先用系统字体出一版，告诉用户推荐的免费商用字体。
+- 没有 `agy`：doctor 报 🟠。先请用户装好登录；用户同意不装时（`--lite`），请用户戴耳机逐刀听，重点听刀口核对里列出的位置，并在 plan.json 的 `gate_skip` 记下。
+- 没有字体、large 模型、配乐库：这三样都在剪辑素材包里，先请用户插盘或拷贝素材包；不要直接用系统字体、小模型出片。
 
 ## 边界与停止条件
 
@@ -118,7 +121,7 @@ metadata:
 <工程>/
 ├── plan.json  scenes.py          剪什么、画什么（改版只改这两个）
 ├── 画面方案.md                    每段选什么版式、为什么（写 scenes.py 之前）
-├── 逐字稿.md  删改清单.md  刀口核对.md  审片意见.md
+├── 逐字稿.md  删改清单.md  刀口核对.md  审片意见.md  交付记录.md
 ├── source/原片.*                  不动
 ├── work/                          edl、字幕、音效、转写等中间文件
 ├── hf/                            HyperFrames 工程（build.py 生成，不手改）

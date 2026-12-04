@@ -76,4 +76,6 @@ if mine:
         o = styles(p)
         if o and o[0] == t and o[1] == h:
             print(f"提示：和 {p.parent.name} 的常驻标题、图解标题样式一样；不是有意统一的话，plan.json 换 title_style / scene_head")
+(d / "work").mkdir(exist_ok=True)
+(d / "work/variety.json").write_text(json.dumps({"bad": bad, "seq": seq, "kinds": len(set(seq))}, ensure_ascii=False), encoding="utf-8")
 print("结论：" + ("太像了，回 画面方案.md 换版式、换顺序、换钩子" if bad else "够不一样"))

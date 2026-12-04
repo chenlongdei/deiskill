@@ -1,5 +1,7 @@
 # 准备环境
 
+**剪辑素材包**：字体、配乐、认可过的样片放在一个文件夹里（根目录有 `素材包.json`），三个剪辑 Skill 共用。查找顺序：环境变量 `DEI_MEDIA_KIT` → `config.json` 的 `media_kit` → 每个挂载盘上的 `03_资源/06_剪辑素材库/` → `~/deiskill-素材包`。`config.json` 里的路径在这台电脑上不存在时，自动改用素材包里的同名项（`scripts/media_kit.py`）；ElevenLabs key 默认读 `~/.config/elevenlabs/key`。doctor 的 🟠 是质量项，缺了默认不通过，用户明确同意才 `--lite`。素材包里的字体和配乐不能再分发，不进 Git。
+
 运行 `python3 scripts/doctor.py`（Windows 上 `python3` 通常换成 `python`），按提示补齐。安装命令要先问用户。
 
 | 需要 | 用来 | 安装 |

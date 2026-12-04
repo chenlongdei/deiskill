@@ -44,9 +44,12 @@ $env:DEISKILL_ONLY="dei-ppt"; irm https://raw.githubusercontent.com/chenlongdei/
 ## 能做什么
 
 - **按手册出 PPT**：先列出「章节 → 页面」对照表，再按你的说话顺序和口吻逐页写，讲稿写成能直接念的句子。
-- **两种风格**：
+- **三种风格**：
   - 白底版：适合政企、培训。
   - 主题版：给一张海报，自动取色、生成背景、从海报上抠出 logo。
+  - 黑白版：讲方法、讲经验的课。纯黑白、只用圆角、主体垂直居中；按「先震一下 → 先猜 → 揭晓 → 正确做法」带学员走，链接做成能点的按钮，用到 AI 的地方配一页提示词，每段有小结。
+- **只有口述大纲也行**：大纲原文存档、一条不删，只另加章节页、小结、总结和提问答疑。
+- **证据截图自己截**：政策原文、账号主页、云文档、问卷模板，`scripts/shot.py` 截好、做成圆角；要登录的页面借你日常浏览器的登录态；截图里别人的姓名先裁掉。
 - **讲台上的取舍**：
   - 一页最多三层：标题、一个主体、一行补充。
   - 手册章节和限时放到右下角写成一行小字；进度条做小、半透明。
@@ -56,7 +59,7 @@ $env:DEISKILL_ONLY="dei-ppt"; irm https://raw.githubusercontent.com/chenlongdei/
 
 ## 用的是什么方法
 
-见 `references/theme-mode.md`（主题版规范与验收标准）、`references/narrative.md`（讲者口吻）、`references/preferences.md`（改稿学到的规律）。
+见 `references/theme-mode.md`（主题版规范与验收标准）、`references/mono-mode.md`（黑白版的样子和交互）、`references/narrative.md`（讲者口吻）、`references/preferences.md`（改稿学到的规律）。
 
 ## 准备什么、花多少钱
 
@@ -66,6 +69,7 @@ $env:DEISKILL_ONLY="dei-ppt"; irm https://raw.githubusercontent.com/chenlongdei/
   - Keynote（macOS）或 LibreOffice，用来渲染预览图。
   - 思源黑体。
 - **主题版**：还要一张海报或主视觉；有 logo 原图和讲者照片更好。
+- **自己截图**（可选）：`pip install playwright && python3 -m playwright install chromium`；要借浏览器登录态再装 `yt-dlp`。
 - **费用**：不用任何账号，不花钱。白底版要用 AI 生成主视觉图时，才需要图像接口的 Key。
 
 ## 结果存在哪里

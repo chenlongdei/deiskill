@@ -164,7 +164,7 @@ def place(name: str, source: Path, target_dir: Path, stamp: str, vendors: list[d
     destination = target_dir / name
     backup = None
     if destination.exists() or destination.is_symlink():
-        backup = BACKUPS / stamp / target_dir.name / name
+        backup = BACKUPS / stamp / (target_dir.parent.name.lstrip(".") or "root") / target_dir.name / name  # 多个 --target 同一秒装，按 Agent 分开，避免撞名
         backup.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(destination), str(backup))
     shutil.copytree(source, destination, ignore=COPY_IGNORE)

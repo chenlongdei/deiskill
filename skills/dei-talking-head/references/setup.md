@@ -2,6 +2,19 @@
 
 运行 `python3 scripts/doctor.py`（Windows 上 `python3` 换成 `python`），按提示补齐。**安装命令要先问用户。**
 
+doctor 分三档：❌ 必需项（没有跑不了）；🟠 质量项（字体、large 转写模型、配乐库、Gemini 听审——能跑，但成片明显变差，默认也算不通过）；⚪ 可选。用户明确同意这台电脑先出降级版时才加 `--lite`，缺的项会写进 `plan.json` 的 `env` 和 `交付记录.md`。
+
+## 剪辑素材包（换电脑剪出一样质量的关键）
+
+字体、`ggml-large-v3-turbo.bin`、测过的配乐库、认可过的样片放在一个文件夹里，根目录有 `素材包.json`。三个剪辑 Skill 共用。脚本按这个顺序找它（`scripts/media_kit.py`）：
+
+1. 环境变量 `DEI_MEDIA_KIT`
+2. `config.json` 的 `media_kit`
+3. 每个挂载的盘上的 `03_资源/06_剪辑素材库/`（作者的外接盘就是这个结构，插上就找到）
+4. `~/deiskill-素材包`、`~/.deiskill/素材包`
+
+`config.json` 里写的路径在这台电脑上不存在时，自动改用素材包里的同名项，所以同一份 config 换电脑也能用。素材包里的字体、配乐不能再分发，不放进 Git 仓库；给学员用时，让他们按下面的表自己下载，建一个同样结构的文件夹（`素材包.json` 照抄 `fonts` / `whisper_model` / `bgm_library` 三项）。
+
 | 需要 | 用来 | 安装 |
 | --- | --- | --- |
 | Python 3.9+ 和 jieba、numpy、soundfile | 跑脚本、字幕分词、混音 | `python3 -m pip install jieba numpy soundfile`（系统 Python 不让装时，建一个虚拟环境：`python3 -m venv ~/.deiskill/venv-talking-head`，之后用它的 python 跑脚本） |

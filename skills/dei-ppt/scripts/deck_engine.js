@@ -104,6 +104,7 @@ function createDeck(cfg = {}) {
   function grp(slide, name, fn) { const prev = curGroup; curGroup = name; try { fn(); } finally { curGroup = prev; } return name; }
   // anim(slide, [ "卡片1", "卡片2" ])：每项一次点击出现；也可写 { t: "卡片2", on: "after"|"with"|"click", fx: "fade"|"rise"|"wipe"|"appear", dur: 500 }
   function anim(slide, steps, defaults = {}) {
+    if (cfg.animate === false) return; // 讲者自己加动画时：createDeck({ animate: false }) 不写任何入场动画
     ANIMS[slide._deiIdx] = (ANIMS[slide._deiIdx] || []).concat(steps.map((s) => Object.assign({ on: "click", fx: "fade", dur: 500 }, defaults, typeof s === "string" ? { t: s } : s)));
   }
 
@@ -204,7 +205,7 @@ function createDeck(cfg = {}) {
     const ws = logos.map((l) => (l.closeH || 0.62) * l.ratio), tot = ws.reduce((a, b) => a + b, 0) + 0.5 * Math.max(0, ws.length - 1);
     let x = (13.333 - tot) / 2;
     logos.forEach((l, i) => { const h = l.closeH || 0.62; s.addImage({ path: asset(l.file), x, y: 1.6 - h / 2, w: ws[i], h, objectName: "logo-" + l.name }); x += ws[i] + 0.5; });
-    T(s, o.title, { x: 0.8, y: 2.6, w: 11.73, h: 1.3, fontFace: o.titleFont || "Source Han Sans SC ExtraLight", fontSize: 66, align: "center", valign: "middle", objectName: "结尾标题" });
+    T(s, o.title, { x: 0.8, y: 2.6, w: 11.73, h: 1.3, fontFace: o.titleFont || "Source Han Sans SC ExtraLight", fontSize: o.titleSize || 66, align: "center", valign: "middle", objectName: "结尾标题" });
     if (o.subtitle) T(s, o.subtitle, { x: 0.8, y: 4.0, w: 11.73, h: 0.7, fontSize: 28, align: "center", fontFace: theme.head });
     (o.tags || []).forEach((t, i) => T(s, t, { x: [0.8, 4.67, 8.53][i], y: 6.75, w: 4, h: 0.35, fontFace: EN, fontSize: 14, color: C.text2, charSpacing: 2, align: ["left", "center", "right"][i] }));
     s.addNotes(o.note || "封底。");
@@ -395,6 +396,10 @@ function createDeck(cfg = {}) {
       let x = await zip.file(name).async("string");
       // 2. 中文要单独指定东亚字体（a:ea），否则 Keynote / PowerPoint 退回系统默认字体
       x = x.replace(/<a:latin typeface="([^"]+)"([^>]*)\/>(?!<a:ea)/g, (m, f, rest) => `<a:latin typeface="${f}"${rest}/><a:ea typeface="${f}"/><a:cs typeface="${f}"/>`);
+      // 2b. 线条里的主题色换成十六进制：Keynote 读不懂 <a:ln> 里的 schemeClr，会画成黑色描边（2026-11-25 讲者反馈）
+      const SCH = { tx1: "dk1", tx2: "dk2", bg1: "lt1", bg2: "lt2" };
+      x = x.replace(/<a:ln\b[^>]*>[\s\S]*?<\/a:ln>/g, (ln) => ln.replace(/<a:schemeClr val="([a-zA-Z0-9]+)"\s*\/>/g, (m, v) => {
+        const hex = theme.colors[SCH[v] || v]; return hex ? `<a:srgbClr val="${hex.toUpperCase()}"/>` : m; }));
       const sm = name.match(/^ppt\/slides\/slide(\d+)\.xml$/);
       if (sm) {
         x = groupShapes(x);

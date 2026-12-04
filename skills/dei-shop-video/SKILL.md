@@ -34,7 +34,9 @@ metadata:
 
 ### Step 0 准备
 
-- `python3 scripts/doctor.py`，缺什么按 `references/setup.md` 给出安装命令，用户同意后再装。没有 ElevenLabs key 时停下说明。
+- `python3 scripts/doctor.py`，**通过才往下走**（退出码 0）。❌ 是必需项，🟠 是质量项（对标字体）：缺了能跑，但成片会变差，**不许悄悄降级**。字体在「剪辑素材包」里（`references/setup.md`），先问用户那块盘有没有插上；缺什么给安装命令，用户同意后再装。没有 ElevenLabs key 时停下说明（key 默认放 `~/.config/elevenlabs/key`）。用户明确说这台电脑先凑合剪，才用 `--lite`。
+- 在 Codex 等带沙箱的 Agent 里：HyperFrames（npx）、ElevenLabs 都要联网，先请用户放开网络权限，不要因为被拦就跳过。
+- 看一眼剪辑素材包里的 `样片/门店引流/`：用户认可过的成片关键帧，知道要达到什么水准。
 - 问清两件事（一次问完）：素材文件夹在哪；工程和成片放哪。这件事已经有项目文件夹的，默认放在它下面（工程 `剪辑工程/`，成片 `成片/`，或用户项目里已有的交付文件夹）；没有的，放 `python3 scripts/dei_workspace.py where` 里 `output` 下的 `门店短视频/YYYY-MM-DD_HHMM_店名/`。目录不存在先说完整路径，确认后再建。
 - 读 `references/method.md`。用户给了对标视频的，先抽帧看它的结构、花字和节奏，和 method.md 不一样的地方以对标为准。
 
@@ -46,7 +48,7 @@ metadata:
 
 ### Step 2 文案和 project.json
 
-- 用户给了文案：拆成句写进 `lines`。没给：按 method.md 第 1 节写一版，给用户确认。
+- 用户给了文案：拆成句写进 `lines`。没给：按 method.md 第 1 节写一版，给用户确认。确认后在 `project.json` 写 `"confirmed": "日期 + 用户原话"`（gate.py 查这一项；用户没说确认就不填）。
 - 按 `references/project-json.md` 改 `captions`、`shots`、`overlays`、`sfx`：镜头和图层都按「哪个字被说出」定位，大字等口播说到时再出；开头的钩子按 method.md 第 2 节排。
 - 用到的镜头里有看得清的车牌、路人脸：抽帧定位后写进 `masks`，运行 `python3 scripts/mask.py <工程>`（method.md 第 8 节）。
 
@@ -63,7 +65,7 @@ metadata:
 ### Step 5 看画面、出片
 
 1. `python3 scripts/finalize.py <工程> --snap-only`：生成、检查、出关键帧拼图。逐张看：首帧钩子、字是否出画或压住招牌、团购卡和箭头位置。有问题改 project.json 再看。
-2. `python3 scripts/finalize.py <工程> --out <成片路径/名字_v1.mp4> --verify`：渲染、响度标准化、整条口播核对，完成后打开成片。
+2. `python3 scripts/gate.py <工程>` 全绿 → `python3 scripts/finalize.py <工程> --out <成片路径/名字_v1.mp4> --verify`（渲染前会再查一遍：环境自检、文案确认、配音、音效、BGM 来源、对标字体、先看过关键帧，缺一样就停；用户同意跳过的写进 `gate_skip`）：渲染、响度标准化、整条口播核对，完成后打开成片。
 3. 用 `python3 scripts/dei_workspace.py log dei-shop-video "<店名>引流视频" ok <成片路径>` 记一笔。
 
 ### 改版

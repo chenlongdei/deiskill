@@ -40,7 +40,15 @@ r = hf(["snapshot", "--at", ",".join(str(p) for p in pts)], d, capture=True)
 m = re.findall(r"(\S*contact-sheet[^\s]*\.jpg)", r.stdout)
 print("关键帧拼图：", "\n  ".join(m) if m else "(没生成，看 .hyperframes/artifacts/snapshots/)")
 if a.snap_only:
+    (d / "work").mkdir(exist_ok=True)   # 给 gate.py 看：这一版 project.json 的关键帧出过了
+    (d / "work/snap_checked.json").write_text(json.dumps({"sheets": m}, ensure_ascii=False), encoding="utf-8")
     sys.exit(0)
+
+# 闸门：流程里的交接件缺一样就不渲染（换电脑、换 Agent 时最容易被跳过的步骤）
+from gate import check
+bad = [(n, h) for n, ok, h in check(d, P) if not ok]
+if bad:
+    die("出片闸门没过，先补齐（python3 scripts/gate.py <工程> 看详情）：\n" + "\n".join(f"  ❌ {n} → {h}" for n, h in bad))
 
 if not a.out:
     die("给 --out 成片路径")

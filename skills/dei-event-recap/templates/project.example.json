@@ -1,0 +1,46 @@
+{
+  "name": "",
+  "fps": 30,
+  "sources": {},
+  "music": {
+    "file": "",
+    "first_beat": null
+  },
+  "voice": {
+    "voice_id": "",
+    "model": "eleven_v4",
+    "stability": 0.5,
+    "similarity": 0.75,
+    "speed": 1.0,
+    "lines": {
+      "h0": "三个晚上，你能用 AI 学会什么？",
+      "t1": "这是一句标题页旁白：谁、在哪、做了什么。"
+    }
+  },
+  "asr_names": "",
+  "brand": {
+    "series": "",
+    "sub": "",
+    "tagline": "",
+    "end_lines": [],
+    "credit": "",
+    "accent": "#C8FF2E",
+    "ink": "#0B0C0A"
+  },
+  "audio": {
+    "speech_lufs": -19.0,
+    "final_lufs": -13.0,
+    "duck_music_db": -16.0,
+    "duck_room_db": -14.0,
+    "music_rms_db": -17.0,
+    "room_rms_db": -29.0
+  },
+  "cover": {
+    "kicker": "",
+    "kicker2": "",
+    "headline": ["3 个晚上", "家门口学 AI"],
+    "highlight": "AI",
+    "rows": [],
+    "footer": ""
+  }
+}

@@ -23,7 +23,7 @@
 | router | 总入口 `dei` | 🔧 2026-11-14 升级为路由：全部请求先到它，按意图交给子 Skill（先轻后重）；配方 A 学习路线、B 主题研究、C 做课、D 朋友圈发售、E 找选题 |
 | input | 采集、转写、检索、日报 | `dei-daily-report` ✅；`dei-capture` ✅（YouTube、抖音、统一转写） |
 | process | 理解、提问、诊断、学习 | dbs-diagnosis / learning / chatroom / deconstruct ✅（上游）；`dei-notebook` ✅ |
-| output | 把结论变成成品 | `dei-course` 🔧（课程手册 + 发布）；`dei-moments` 🔧（朋友圈风格、诊断、浪潮式发售）；`dei-profile` 🔧（个人介绍与案例库）；`dei-ppt` 🔧（讲课 PPT）；`dei-shop-video` 🔧（门店引流短视频，2026-11-23 从一次医疗门店 9.9 引流视频实做封装）；`dei-talking-head` 🔧（真人口播剪辑，2026-11-23 从一条知识口播 9 版迭代封装）；已有模板 `templates/dei-选题表.xlsx` |
+| output | 把结论变成成品 | `dei-course` 🔧（课程手册 + 发布）；`dei-moments` 🔧（朋友圈风格、诊断、浪潮式发售）；`dei-profile` 🔧（个人介绍与案例库）；`dei-ppt` 🔧（讲课 PPT）；`dei-event-cards` 🔧（活动人物卡 + 第一人称朋友圈，2026-11-18 从女性沙龙实做封装）；`dei-shop-video` 🔧（门店引流短视频，2026-11-23 从一次医疗门店 9.9 引流视频实做封装）；`dei-talking-head` 🔧（真人口播剪辑，2026-11-23 从一条知识口播 9 版迭代封装）；`dei-event-recap` 🔧（活动回顾片，2026-11-25 从三晚社区 AI 课回顾片十几版迭代封装）；已有模板 `templates/dei-选题表.xlsx` |
 
 ## 必须遵守的原则（用户已明确）
 
@@ -167,6 +167,7 @@
 - `scripts/build.py`：生成 → 自查 → 预览（Keynote 优先，含隐藏页）→ 逐页讲稿；`--doctor` 自检依赖。`poster_theme.py` 从海报取色、生成背景、抠 logo；`keynote_diff.py` 比对讲者改稿
 - 示例 `examples/` 含讲者个人信息和报价，本机私有（.gitignore），不进仓库；公开的是 `templates/theme_deck_template.js`
 - 实测状态：两场真实交付跑通；Windows 未测（LibreOffice 渲染分支在 macOS 上测过）
+- 2026-11-28 新增黑白版（用户要求，从一场讲师培训上午课三版迭代封装，讲者认可「整体风格和交互模式」）：`references/mono-mode.md`、`scripts/mono_kit.js`（在 deck_engine.js 之上的组件：cover / section / hero / wall / evidence / stats / guess / guessCards / reveal / wrong / stairs / linkPage / linkBtn / promptPage / summary / qa，自画形状自动进组，`V()` 垂直居中）、`templates/mono_deck_template.js`（30 页样例，本机 build + Keynote 预览通过）、`scripts/shot.py`（Playwright 截图，`--browser` 借浏览器登录态，含 Dia；`round` 裁剪 + 圆角）。同时把 11-18、11-25 只改在安装目录里的改动（合讲规则、照片原比例、偏好 32—54、Keynote 描边修复）补回仓库。shot.py 的 `--browser` 在本仓库版本里未重新实测（原流程用同一套 yt-dlp 读 Dia cookies 跑通过）
 
 ### dei-shop-video（2026-11-23 加入）
 
@@ -183,6 +184,22 @@
 - 引擎：whisper.cpp 本地转写；ffmpeg 剪、提速、人声链、响度；HyperFrames（`npx --yes hyperframes@0.9.85`）画面。一条视频 = `plan.json`（剪什么）+ `scenes.py`（画什么，`build.py` 提供市场版画面系统的函数）；scenes.py 里写死的秒数按第一次剪的 edl_base 自动换算到新剪辑，也可用 `W("口播里的字")` 定位
 - 听审：Agent 只能抽帧和转写、听不到声音；剪完用 Antigravity CLI（`agy`，Gemini）按 30 秒一段审，第一次上传前问用户，每条回原片核实（实测找到了卡顿和「当它是」的残留尾音，也会把切片边界误报成截断）
 - 实测：2026-11-23 本机用 Skill 脚本从零重做那条口播（new → cut → build → mix → render），和手工版 v6c 一致；装到本机 Agent。Windows 未测
+- 2026-11-23 第一次实用（WorkBuddy 剪 45 秒「OPC 四要素」）后的改版：静音门限自适应（`common.silence_db`，底噪到说话声的 45%）+ 句尾 `pad_tail` 0.15 秒，修「话没说完就切」；配乐按 LUFS 校准（`bgm_lu` 默认 14），修「有但像没有」；铁律加「按内容设计画面」「呼吸感」，Step 4 先写 `画面方案.md`，新增 `band()`、`punch()` 两种版式和 `scripts/variety.py` 查重，图解时常驻标题让位；`sfx.py` 默认 Mixkit 免费音效（`--source`），ElevenLabs 变成可选；`cut.py` macOS 用 VideoToolbox（一遍 72 → 23 秒），`build.py --snap auto`。已装到四个 Agent 目录，未提交
+
+### dei-event-recap（2026-11-25 加入）
+
+- 来源：「夜YOUNG麓山」三晚社区 AI 课回顾片（发官方号），v1 → v4g 十几版。用户反馈全部写进铁律和 `references/method.md`：方案先确认；官方号正确性（每个事实有出处、署名写全、头衔只用自己的介绍）；开头快切 + 大字 + 标题缓冲页，不放静止图、不用「晚上 7 点」；三层声音（旁白少而短、现场原声、纯音乐空镜），配乐要有活力；人说话不切走；切点卡拍；人声按实测 LUFS 统一（-19，口号 -16），相机原声不加 +12 dB；竖拍裁横带不拉伸、不太暗、LED 频闪 deflicker 并少用；人名条在说话人右侧；已用过的素材不重复；16:9 主版 + 9:16 黑底 3:4 画框 + 3:4 封面
+- 引擎：一条片子 = `project.json`（sources 各带调色、配乐、旁白稿、品牌、响度、封面）+ `edit.py`（`from recap import *` 的时间线：V/P/PAGE/shot/vo/live/G，长度用 bars()/beats()）。cut.py 出时间线和检查（人声重叠、镜头太短、素材比镜头短会定格、原声越界）、逐镜头渲染 + 帧数核对、按 LUFS 混音；overlay.py 生成 HyperFrames（h / v 两套版式）；inventory.py 联系表 + 原声逐句 + 基频 + 频闪分；beats.py（librosa）；vo.py（ElevenLabs with-timestamps → srt）；cover.py；verify.py（成片分段转写对字幕 + 抽帧）；review.py（agy）
+- 实测：2026-11-25 用 Skill 脚本重做 v4g，时间线逐镜头一致（103.85 秒、48 镜头），14 段人声全部 ±0.1 LU 到目标；`--plan` 查出 v4g 里 6 个素材比镜头短的定格（最长 0.8 秒）；同一条时间线出了竖版。Windows 未测；inventory.py 只在小批素材上跑过
+
+### 三个剪辑 Skill 跨电脑复刻（2026-12-04）
+
+- 起因：用户在另一台电脑用 Codex 剪，质量明显不如本机。查下来是字体、large 转写模型、配乐库、听审工具都只在本机，换电脑后脚本悄悄降级；判断类步骤（画面方案、查重、看关键帧、用户确认）也容易被 Agent 跳过
+- 剪辑素材包：用户外接盘上一个带 `素材包.json` 的文件夹（字体、whisper large 模型、配乐库、认可过的样片），不进仓库。`scripts/media_kit.py`（三个 Skill 各一份，内容相同，改要同步）按 环境变量 → config → 各挂载盘的固定相对位置 → 家目录 找它；config 里路径不存在时用素材包补；ElevenLabs key 默认读约定位置
+- doctor 三档：❌ 必需 / 🟠 质量（默认不通过，用户同意才 `--lite`）/ ⚪ 可选；结果写 `~/.deiskill/doctor/<skill>.json`
+- 出片闸门 `gate.py`：口播（render.py）、活动回顾（overlay.py --render）、门店（finalize.py --out）渲染前查交接件（用户确认 `confirmed`、方案、查重、关键帧、配乐、混音等），用户同意跳过的写 `gate_skip`
+- 安装器修了多个 `--target` 同一秒安装时备份目录撞名
+- 实测：本机 doctor、模拟新电脑的 config 回退、口播 new.py → gate → render 被拦；三个 gate 对旧工程跑过。没在第二台电脑上实测；dei-event-recap 和 dei-event-cards 仍未提交
 
 ## 单独安装与总入口（2026-11-14 用户要求）
 

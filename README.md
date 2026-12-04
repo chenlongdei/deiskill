@@ -137,8 +137,10 @@ Windows PowerShell：`irm https://raw.githubusercontent.com/chenlongdei/deiskill
 | `dei-course` | [README](skills/dei-course/README.md) | 「帮我写一节教大家用 AI 写周报的课的手册」 | Python |
 | `dei-moments` | [README](skills/dei-moments/README.md) | 「这是我的 3 条朋友圈，帮我做一份风格提示词」 | 什么都不用 |
 | `dei-profile` | [README](skills/dei-profile/README.md) | 「我出门介绍自己总说不清，这是我的素材，帮我梳理」 | 什么都不用；出 PDF 要 Chrome |
+| `dei-event-cards` | [README](skills/dei-event-cards/README.md) | 「这是今天沙龙的逐字稿、名单和海报，给每个人做张卡和一条朋友圈」 | Python + playwright；插画版另需 APIMart key |
 | `dei-shop-video` | [README](skills/dei-shop-video/README.md) | 「这个文件夹是门店素材，这是文案，剪一条 9.9 引流短视频」 | Python + ffmpeg + Node.js；ElevenLabs key |
 | `dei-talking-head` | [README](skills/dei-talking-head/README.md) | 「这是我录的口播原片，帮我剪成能发抖音的竖屏成片，先给我看删改清单」 | Python + ffmpeg + whisper.cpp + Node.js；可选 ElevenLabs key、Antigravity CLI |
+| `dei-event-recap` | [README](skills/dei-event-recap/README.md) | 「这是这几场活动的现场素材和官方推文，帮我剪一条回顾片，先给我看剪辑方案」 | Python + ffmpeg + whisper.cpp + Node.js；可选 ElevenLabs key、Antigravity CLI |
 | `dei-ppt` | [README](skills/dei-ppt/README.md) | 「这是我的课程手册和活动海报，按海报风格出一套讲课 PPT」 | 你的手册；Node.js + Python；Keynote 或 LibreOffice |
 
 只装一个的命令（把 `dei-capture` 换成你要的）。和装 dbs 一样用 Skills CLI（需要 Node.js）：
@@ -170,9 +172,11 @@ $env:DEISKILL_ONLY="dei-capture"; irm https://raw.githubusercontent.com/chenlong
 | `dei-course` | 「按这份方案写第 1 节课手册」「做物料包和讲师卡」「把手册推到飞书」 | 13 章学员手册、Win / Mac 两个物料包、讲师练习卡；发布到你常用的文档平台并记下页面链接 |
 | `dei-moments` | 「帮我规划微信标签」「让 AI 写得像我」「这条朋友圈为什么没人理」「帮我排这次发售的朋友圈」「这个产品写不出东西了」「发售结束帮我复盘」 | 私域标签体系、带原话证据的风格提示词、诊断、浪潮式发售排期和文案（每条标好给谁看）、私聊话术、选题矩阵、复盘和素材库 |
 | `dei-profile` | 「帮我梳理个人介绍」「这是个新案例，帮我入库」「按这份课程手册配几个案例」「见老板怎么介绍自己」「出一版给政企看的 PDF」 | 一案一卡的案例库和索引、按读者分版本的介绍文档、四种场合的 1 / 3 / 10 分钟话术、PPT 人物页和案例页文案、排好版的 PDF |
+| `dei-event-cards` | 「给今天每个人做张卡」「每个人配一张插画」「帮她们写朋友圈」 | 按当场海报风格的 3:4 人物卡（纯色版、AI 专属插画版）、总览图、每人一条第一人称朋友圈话术、发之前要问本人的清单 |
 | `dei-shop-video` | 「把这家店的素材剪成引流视频」「换个配音再出一版」「BGM 换成这首」 | 抖音本地生活 9.9 引流风格竖屏成片：首帧钩子、中文母语配音、花字贴纸、逐个动作音效、BGM 卡点、团购卡和左下角箭头；剪辑工程可换门店复用 |
 | `dei-talking-head` | 「把这条口播剪一下」「这里卡了、音效太冲，改一下」「剪完帮我审一遍」 | 竖屏口播成片：删改清单先确认、删停顿口误重录、提速、大粗字幕、整屏图解、音效配乐人声处理；刀口核对；Gemini 听审意见逐条核实后修改 |
-| `dei-ppt` | 「按这份手册出一套 PPT」「按这张海报的风格做」「我改了一版 Keynote，看看我为什么这么改」 | 按手册逐页取材的可编辑 PPTX（讲稿、分组、入场动画）、签到轮播、逐页讲稿、预览图、课前准备清单、改稿分析 |
+| `dei-event-recap` | 「把这几天的活动素材剪个回顾」「再出个竖版和封面」「这里没说完就切了、口号声音太小，改一下」 | 活动回顾短片：快切钩子、分场旁白、现场原声、纯音乐空镜、配乐卡点，人说话时不切走；16:9 主版 + 9:16 竖版 + 3:4 封面；素材清单、剪辑方案先确认，成片核对和 Gemini 看片意见逐条核实 |
+| `dei-ppt` | 「按这份手册出一套 PPT」「按这张海报的风格做」「按这份大纲做一套黑白的讲课 PPT」「我改了一版 Keynote，看看我为什么这么改」 | 按手册或口述大纲逐页取材的可编辑 PPTX（讲稿、分组、入场动画；白底 / 主题 / 黑白三种出法）、自己截好的证据截图、签到轮播、逐页讲稿、预览图、课前准备清单、改稿分析 |
 
 **一起安装的上游 Skill**（装全套时从 [dbskill](https://github.com/dontbesilent2025/dbskill) 拉取，版权归 dontbesilent 所有）：
 
@@ -207,6 +211,7 @@ $env:DEISKILL_ONLY="dei-capture"; irm https://raw.githubusercontent.com/chenlong
 | 日报 · 抖音 | 抖音监控工作簿，由 `dei-capture` 更新 | 同上方「盯博主」 | 跳过抖音模块 |
 | 日报 · 图卡和长图 | playwright、Pillow | 免费 | 只出文字版 |
 | 个人介绍 PDF | Python 包 markdown；Chrome、Chromium 或 Edge 任一 | 免费 | 只出 Markdown |
+| 活动回顾片的旁白 | ElevenLabs key | 按字数计费，一条 100 秒的片子旁白约几百字 | 自己录旁白，或做无旁白版 |
 | 同步、发布到在线文档 | 安装时选一个常用平台：飞书（官方命令行 `lark-cli`）、Notion（官方命令行 `ntn` 或 Agent 的 Notion 连接器）、钉钉（官方命令行 `dws`，企业数据需管理员授权） | 免费 | 只留本地文件 |
 
 **许可**
@@ -260,8 +265,12 @@ dei工作区/
 
 ## 更新记录
 
+- **2026-11-28**　`dei-ppt` 新增黑白版：纯黑白、只用圆角、主体垂直居中；交互按「先震一下 → 先猜 → 揭晓 → 正确做法」排，链接做成可点按钮配真截图，用到 AI 的地方配一页提示词，每段有小结；讲者只给口述大纲也能做（一条不删），政策原文、账号主页、云文档的截图用 `shot.py` 自己截，要登录的借你浏览器的登录态，别人的姓名先裁掉
+- **2026-11-25**　新增 `dei-event-recap`：活动回顾片。先盘点素材（联系表、原声逐句、声音高低、频闪分）和写剪辑方案给你确认；旁白 + 现场原声 + 纯音乐空镜三层声音，人声响度统一；镜头卡在配乐拍点上，人说话时不切走；一条时间线出 16:9、9:16 竖版和 3:4 封面；每个名字和数字都要有出处
+- **2026-11-23**　`dei-talking-head` 按第一次实用反馈改版：静音门限跟着每条录音自动定、句尾多留气口（不再「话没说完就切」）；配乐按真实响度校准，口播时听得见；每条先写画面方案、新增「人像 + 横条」「大字砸屏」两种版式和画面查重，不再一个模子刻；整屏图解时常驻标题让位，顶部有呼吸感；音效默认用 Mixkit 免费可商用音效，不配 ElevenLabs 也能完整跑
 - **2026-11-23**　新增 `dei-talking-head`：真人口播剪辑。删改清单先给你确认；刀口落在静音里、句中小停顿不切；市场版画面（全屏人像 + 跳切推近 + 常驻标题 + 大粗字幕 + 整屏图解）；剪完让 Gemini 按 30 秒一段听审，查出的问题逐条回原片核实再改
 - **2026-11-23**　新增 `dei-shop-video`：门店素材 + 口播文案剪成抖音本地生活 9.9 引流短视频（中文母语配音并自动语音核对、ElevenLabs 音效、BGM 卡点、团购卡），剪辑工程用一份 project.json 描述，换门店只改它
+- **2026-11-18**　新增 `dei-event-cards`：活动结束后，从逐字稿给每个参与者做一张按当场海报风格的人物卡（可加 AI 专属插画），并写好她本人能直接转发的第一人称朋友圈
 - **2026-11-17**　`dei-moments` 加入私域标签：按你的产品线和客户类型建一套标签（身份、来源、买过、阶段、例外），每条朋友圈都标好给谁看、不给谁看，低价卖货不让高客单客户和政企看到；发售时按标签筛出 A/B/C 私聊名单，结束后按来源统计渠道、更新标签
 - **2026-11-16**　新增 `dei-ppt`：把学员手册做成讲课 PPT。内容逐页取自手册，指令逐字照抄；每页一个重点；卡片打组、写好入场动画；给一张海报就按海报取色、生成背景；讲者在 Keynote 里改过的版本会比对出规律，下次照着做
 - **2026-11-14**　新增 `dei-profile`：把你的经历、客户和学员案例建成一案一卡的案例库；按讲课主题、见面对象筛出最对路的案例，写好 1 / 3 / 10 分钟自我介绍、PPT 人物页和案例页，分老板、个人、政企社区出介绍 PDF；新案例按「归类 → 去伪存真 → 算账 → 一句话标题」入库

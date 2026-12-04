@@ -7,6 +7,7 @@
 """
 import argparse, json, pathlib, shutil
 from common import SKILL, die, run, ffdur, silences, to16k, transcribe, save_plan, fmt, config, silence_db
+from media_kit import read_stamp, benchmark_dir
 
 ap = argparse.ArgumentParser()
 ap.add_argument("project")
@@ -15,6 +16,13 @@ ap.add_argument("--title", default="")
 ap.add_argument("--names", default="")
 ap.add_argument("--link", action="store_true")
 a = ap.parse_args()
+
+# 先过自检：换电脑剪得差，多半是字体、模型、配乐、听审悄悄缺了
+st = read_stamp("dei-talking-head")
+if not st or st.get("mode") not in ("full", "lite"):
+    die("先跑 python3 scripts/doctor.py 并通过（质量项缺了要么补齐，要么用户同意后 --lite）")
+if st["mode"] == "lite":
+    print("⚠ 降级模式，这些会变差：" + "、".join(st["missing"]) + "（会写进 plan.json 的 env，出片时提醒用户）")
 
 d = pathlib.Path(a.project).resolve()
 src = pathlib.Path(a.source).resolve()
@@ -77,6 +85,8 @@ plan = {
     "keywords": names,
     "bgm": "",
     "loudness": c.get("loudness_lufs", -14),
+    "confirmed": "",   # 用户确认删改清单后填：哪天、用户原话（gate.py 出片前检查）
+    "env": {"mode": st["mode"], "missing": st.get("missing", []), "machine": st.get("machine", ""), "kit": bool(st.get("kit"))},
 }
 save_plan(d, plan)
 
@@ -97,5 +107,8 @@ for key, name in [("font_bold", "Bold"), ("font_black", "Black"), ("font_number"
         print(f"⚠ 没配置字体 {key}（config.json），字幕会退回系统字体，见 references/setup.md")
 shutil.copy2(SKILL / "templates/scenes_example.py", d / "scenes_example.py")
 
+bm = benchmark_dir("dei-talking-head", c)
+if bm:
+    print("样片（认可过的成片关键帧 + 改版记录，出片前对比水准，不照抄结构）：", bm)
 print(f"转写 {len(segs)} 句，说话段 {len(speech)} 段，原片 {fmt(dur)}")
 print("下一步：读", d / "逐字稿.md", "→ 改 plan.json 的 keep / cut（每段写理由）→ 给用户看删改清单")

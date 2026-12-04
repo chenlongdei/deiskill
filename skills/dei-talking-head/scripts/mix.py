@@ -102,3 +102,7 @@ if peak > .5:
     out *= .5 / peak
 sf.write(str(d / "hf/assets/sfx.wav"), out, SR, subtype="PCM_16")
 print("sfx.wav", round(N / SR, 1), "秒；音效", used, "；峰值", round(peak, 3))
+# 给 gate.py 看：混音做过、用的哪首配乐
+import time as _time
+(d / "work/mix.json").write_text(json.dumps({"bgm": plan.get("bgm", ""), "bgm_lu": plan.get("bgm_lu", 14), "time": _time.time()},
+                                            ensure_ascii=False), encoding="utf-8")

@@ -1,0 +1,6 @@
+interface:
+  display_name: "dei-event-recap 活动回顾片"
+  short_description: "把活动现场素材剪成回顾短片：快切钩子、分场旁白、现场原声、配乐卡点，16:9 主版 + 9:16 竖版 + 3:4 封面，剪完自查和 Gemini 看片"
+  default_prompt: "使用 $dei-event-recap：这是这几场活动的现场素材和官方推文，帮我剪一条回顾片，先给我看素材清单和剪辑方案。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,15 @@
+{
+  "whisper_cli": "",
+  "whisper_model": "~/.cache/whisper-models/ggml-large-v3-turbo.bin",
+  "font_bold": "",
+  "font_black": "",
+  "font_number": "",
+  "font_serif": "",
+  "font_title": "",
+  "elevenlabs_api_key": "",
+  "elevenlabs_key_file": "",
+  "music_library": "",
+  "hyperframes_version": "0.9.85",
+  "reviewer_cli": "",
+  "reviewer_timeout": "900s"
+}
