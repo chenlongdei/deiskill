@@ -142,6 +142,7 @@
 - 来源：用户自己的 course-handbook-creator（创作线八步 + 13 章模板 + Win/Mac 双 zip 打包器，原样保留）；发布线从「只推 Notion」改为按平台分 `publish.md`（通用）+ `publish-feishu|notion|dingtalk.md`
 - 案例：`examples/AI夜校四节课/`（用户 2026-11-13 要求放入，四节主手册 + 讲师卡 + Win/Mac 物料包 + Notion 发布记录，约 1MB；课程方案原文含商业打法，没放）
 - 课程文件夹默认 `05_成品/课程/<课程名>/`，用户指定了就用指定的；每门课一份 `发布记录.json`（原 Skill 里写死的 Notion page_id 档案已移到用户自己的课程文件夹，不进仓库）
+- 2026-12-07 统一整理（用户在两台电脑同时改，要求本地与线上合成一份）：加 Demo 线 `references/demo-building.md`（先写需求文档、先对标官网（同类产品 + toolify）、多视图联动、多软件协同、本地模型优先、交付前自测截图、截图录屏三档分工）；SKILL.md 改为五条线总览，铁律 1、3、6 覆盖企业分享和 Demo；和 `enterprise-talk.md` 去重（Demo 系统归 Demo 线，讲者手册、预制截图、脱敏、PPT 归企业分享）；踩坑数改为 33
 - 实测状态：打包脚本未在本仓库重新跑；飞书发布线未实测（本机 lark-cli 1.0.82 已装）；Notion 线：本机 2026-11-13 装好 `ntn` 0.23.30 并登录，读课程页实测通过，新建/附件未实测；钉钉线未实测（本机没有 dws）
 
 ### dei-moments（2026-11-13 加入）

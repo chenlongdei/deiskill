@@ -53,7 +53,7 @@ metadata:
 | 把资料建成知识库、对资料提问、生成播客或导图 | `dei-notebook` | SKILL.md Step 2—4 | Google 账号，浏览器登录一次 |
 | 按一批教程做学习计划、实操手册 | `dei-notebook`（资料还没找时先走配方 A） | references/learning-path.md | 同上 |
 | 围绕一个主题把资料挖深 | `dei-notebook`（配方 B） | references/topic-research.md | 同上 |
-| 写课程手册、做物料包和讲师卡、把课推到文档平台 | `dei-course` | SKILL.md Step 0 | 只要 Python；发布时要所设平台的命令行 |
+| 写课程手册、做物料包和讲师卡、企业分享授课手册、给课程或提案做演示 Demo、把课推到文档平台 | `dei-course` | SKILL.md Step 0 | 只要 Python；发布时要所设平台的命令行 |
 | 让 AI 写得像自己、诊断朋友圈、排发售、复盘 | `dei-moments` | SKILL.md Step 1 | 不用任何配置；要用户自己的语料和真实素材 |
 | 个人介绍、案例库、自我介绍话术、讲课配案例、给某类读者出介绍 PDF、新案例入库 | `dei-profile` | SKILL.md Step 1 | 不用任何配置；出 PDF 要 markdown 包和 Chrome；要用户自己的经历素材 |
 | 把门店素材和口播剪成引流短视频（抖音本地生活 9.9 风格）、改配音音效 BGM 再出一版 | `dei-shop-video` | SKILL.md Step 0 | Python、ffmpeg、Node.js、Chrome；ElevenLabs key（配音、核对、音效）；BGM 要用户自己在 Pixabay 点下载 |
