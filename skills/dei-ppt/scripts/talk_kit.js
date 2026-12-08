@@ -88,7 +88,7 @@ function kit(D, k, cfg = {}) {
     s.addNotes(note || ""); return s;
   }
 
-  // 个人介绍块（讲者要求每场都放）：从 dei-profile 介绍库的 讲台素材/讲者介绍.json 读，素材复制进 assets/讲台素材/
+  // 个人介绍块（讲者要求每场都放）：从 讲者个人介绍库的 讲台素材/讲者介绍.json 读，素材复制进 assets/讲台素材/
   // 黑底章节页 → 大会场照片 → 人物页 → 照片墙（gallery = "企业" | "社区"）→ 部分项目卡
   function intro(sec, dir, o = {}) {
     const J = JSON.parse(fs.readFileSync(path.join(dir, "讲者介绍.json"), "utf8")), say = J.say || {}, sub = "讲台素材/";

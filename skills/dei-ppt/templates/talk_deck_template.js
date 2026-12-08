@@ -9,7 +9,7 @@ const OUT = process.argv[2];
 const A = process.env.DECK_ASSETS || path.join(__dirname, "..", "PPT", "assets");
 const MANUAL = path.join(__dirname, "..", "【手册】.md");
 
-// 讲者的讲台素材：dei-profile 介绍库下的 讲台素材/（讲者介绍.json + logo + 照片 + 二维码）
+// 讲者的讲台素材：讲者个人介绍库下的 讲台素材/（讲者介绍.json + logo + 照片 + 二维码）
 const PROFILE = process.env.DEI_PROFILE || (() => { try { const c = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".deiskill/config.json"), "utf8"));
   return path.join(c.workspace_root, c.stages.profile, "讲台素材"); } catch (e) { return path.join(__dirname, "讲台素材"); } })();
 const ME = JSON.parse(fs.readFileSync(path.join(PROFILE, "讲者介绍.json"), "utf8"));
