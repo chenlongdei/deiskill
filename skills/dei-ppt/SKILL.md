@@ -95,11 +95,15 @@ python3 scripts/poster_theme.py logo <图> <x0,y0,x1,y1> <输出.png>   # 从海
 
 白底版用 `gen_images.py` 生成主视觉和插图，风格串见 `references/style.md`。
 
+### Step 3.5 配图：全部自己准备，不留给讲者
+
+读 `references/images.md`，按顺序找图：① 平台上的真作品（`jimeng.py`，带作者和原提示词；讲视频的课用 `douyin_clip.py` 搜抖音下片段，`k.video()` 嵌进 PPT）→ ② 原文截图（`shot.py quote`，原话标黄）→ ③ 无版权实拍（`cc0.py`，Openverse 的 CC0）→ ④ 图标（`icons.py`，IconPark 可商用）→ ⑤ 生图 key 有效时才自己画（`gen_images.py`，先试 1 张）。别人的作品每张署名；被要求登录、验证或 429 就停，不绕风控。只有现场才有的东西（群二维码、课上实时跑的图）留占位框。
+
 ### Step 4 逐页写内容文件
 
 - **主题版**：把 `templates/theme_deck_template.js` 复制到 `<课程文件夹>/_scripts/<项目>_deck.js`。优先用页面模板 `D.P.*`；自定义页用小部件拼，卡片用 `grp()` 打组，用 `anim()` 加动画（节奏见 `theme-mode.md` §5）。
 - **白底版**：复制 `examples/` 里的 `deck_content.py`，开头写 `from deck_engine import *`。
-- **黑白版**：把 `templates/mono_deck_template.js` 复制过去。页面用 `mono_kit.js` 的组件拼：`cover` / `section` / `hero` / `wall` / `evidence` / `guess` / `guessCards` / `reveal` / `stairs` / `linkPage` / `promptPage` / `summary` / `qa`，自定义卡片用 `card` / `bigCard` / `flow` / `steps`，坐标起点一律用 `V(主体总高)` 垂直居中。要放的截图先用 `scripts/shot.py` 截好、做圆角；截不到的 `pic()` 会自动变占位框。
+- **黑白版**：把 `templates/mono_deck_template.js` 复制过去。页面用 `mono_kit.js` 的组件拼：有真图时优先 `artCover` / `artSection` / `posterRow` / `proof` / `instrPage`（`instrRows` 满宽指令、`say` 一句话指令）/ `items` / `icon` / `video`；手册指令用 `K.handbook()` 逐字读；另有 `cover` / `section` / `hero` / `wall` / `evidence` / `guess` / `guessCards` / `reveal` / `stairs` / `linkPage` / `promptPage` / `summary` / `qa`，自定义卡片用 `card` / `bigCard` / `flow` / `steps`，坐标起点一律用 `V(主体总高)` 垂直居中。要放的截图先用 `scripts/shot.py` 截好、做圆角；截不到的 `pic()` 会自动变占位框。
 
 每一页都按 Step 0 的「章节 → 页面」对照表来写：
 

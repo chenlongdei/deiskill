@@ -11,7 +11,9 @@
 
 - 组件库：`scripts/mono_kit.js`
 - 模板：`templates/mono_deck_template.js`，每种页面都有一个例子
-- 截图：`scripts/shot.py`
+- 截图：`scripts/shot.py`（`page` 截页面、`quote` 截原话标黄的段落、`round` 做圆角）
+- 配图：`references/images.md`（即梦真作品 `jimeng.py`、CC0 实拍 `cc0.py`、IconPark 图标 `icons.py`）
+- 第二个标杆：`examples/嘉欣海报课-黑白版/`（2026-12，真图版式：图文封面、带图章节页、作品墙、数字证据、满宽提示词）
 - 构建命令和主题版相同：`python3 scripts/build.py <内容文件>.js <PPT 目录> --name ... --checkin 签到轮播 --pdf`
 
 ## 1. 样子：只有黑、白、灰
@@ -70,6 +72,7 @@
 python3 scripts/shot.py page <网址> assets/shot_x.png [--selector CSS] [--full]
 python3 scripts/shot.py page <网址> assets/shot_x.png --browser chrome   # 要登录的页面，借讲者日常浏览器的登录态
 python3 scripts/shot.py round assets/shot_x.png assets/shot_x_r.png --crop 0,120,1800,1100
+python3 scripts/shot.py quote <原报道网址> assets/cases/x "原文里的一句话"   # 标黄那句话，截整段 + 标题
 ```
 
 - 政策要截官方原文（政府网站、权威媒体），截图的同时记下来源。

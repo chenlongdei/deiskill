@@ -168,6 +168,7 @@
 - 示例 `examples/` 含讲者个人信息和报价，本机私有（.gitignore），不进仓库；公开的是 `templates/theme_deck_template.js`
 - 实测状态：两场真实交付跑通；Windows 未测（LibreOffice 渲染分支在 macOS 上测过）
 - 2026-11-28 新增黑白版（用户要求，从一场讲师培训上午课三版迭代封装，讲者认可「整体风格和交互模式」）：`references/mono-mode.md`、`scripts/mono_kit.js`（在 deck_engine.js 之上的组件：cover / section / hero / wall / evidence / stats / guess / guessCards / reveal / wrong / stairs / linkPage / linkBtn / promptPage / summary / qa，自画形状自动进组，`V()` 垂直居中）、`templates/mono_deck_template.js`（30 页样例，本机 build + Keynote 预览通过）、`scripts/shot.py`（Playwright 截图，`--browser` 借浏览器登录态，含 Dia；`round` 裁剪 + 圆角）。同时把 11-18、11-25 只改在安装目录里的改动（合讲规则、照片原比例、偏好 32—54、Keynote 描边修复）补回仓库。shot.py 的 `--browser` 在本仓库版本里未重新实测（原流程用同一套 yt-dlp 读 Dia cookies 跑通过）
+- 2026-12-07 配图与真图版式（从嘉欣社区 AI 海报课 v1→v2 封装，讲者评价「这次非常不错」「排版很有设计感」）：新增 `references/images.md`（选图顺序：平台真作品 → 原文截图 → CC0 实拍 → 图标 → 生图；网上视频另列），脚本 `jimeng.py`（即梦探索图 / 视频 + 作者 + 原提示词，实测通过）、`douyin_clip.py`（TikHub 搜抖音、下无水印片段；本机无 token 未实测搜索）、`cc0.py`（Openverse 只要 CC0 / 公有领域，实测通过）、`icons.py`（IconPark 2658 个、中文搜、单色透明 PNG，实测通过）、`shot.py quote`（原话标黄截段落，实测通过）；`mono_kit.js` 加 `artCover` / `artSection` / `posterRow` / `fitPic` / `instrRows` / `say` / `instrPage` / `items` / `proof` / `icon` / `video` 和模块级 `handbook()`（手册代码块逐字取指令）；偏好补 58—73（含 11 月几次改稿只记在改稿分析里的条目）。
 
 ### dei-shop-video（2026-11-23 加入）
 
