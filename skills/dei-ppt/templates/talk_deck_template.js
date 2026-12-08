@@ -75,4 +75,4 @@ const S8 = "收尾";
     if (fs.existsSync(src)) s.addImage({ path: src, x, y: 4.6, w: 1.6, h: 1.6, sizing: { type: "contain", w: 1.6, h: 1.6 }, objectName: "二维码-" + t });
     T(s, t, { x: x - 0.7, y: 6.25, w: 3.0, h: 0.3, fontSize: 12, align: "center" }); }); }
 
-D.write(OUT, { transition: { default: "fade", section: "push" } });
+D.write(OUT); // 页面过渡默认不加（做不出 Keynote 的神奇移动）；讲者要时再传 { transition: { default: "fade", section: "push" } }
