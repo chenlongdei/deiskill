@@ -1,6 +1,6 @@
 ---
 name: dei-course
-description: AI 办公实操课制作与发布：从课程方案做出学员手册（13 章）、Win/Mac 双版本物料包和讲师练习卡，再发布到用户常用的在线文档平台（飞书、Notion 或钉钉）并维护已发布页面。用于「写第 N 节课手册」「做物料包」「出讲师卡和课后练习」「把手册推到飞书 / Notion / 钉钉」「更新已发布的课程页」；不用于找资料、做学习计划或只回答课程方法论。
+description: AI 实操课制作与发布：从课程方案做出学员手册（13 章）、Win/Mac 双版本物料包和讲师练习卡，再发布到用户常用的在线文档平台（飞书、Notion 或钉钉）并维护已发布页面；覆盖办公课和 AI 短视频、图片、漫剧这类创作课，也能按用户写在手册里的修改建议逐轮改版。用于「写第 N 节课手册」「做物料包」「出讲师卡和课后练习」「按我的修改建议改手册」「把手册推到飞书 / Notion / 钉钉」「更新已发布的课程页」；不用于找资料、做学习计划或只回答课程方法论。
 metadata:
   dei-handoff: |
     - 课程方案（Markdown，或一份学习计划 + 实操手册） → 第 N 节课手册.md、讲师练习卡.md、物料包 Win/Mac 两个 zip，放在课程文件夹
@@ -17,7 +17,7 @@ metadata:
 
 ## 铁律
 
-1. **物料只用 Word / Excel**：学员物料一律 docx / xlsx（聊天记录、使用说明可以是 txt）。学员打不开 md，发现 md 物料先转换再往下走。
+1. **物料只用 Word / Excel**：学员物料一律 docx / xlsx（聊天记录、使用说明可以是 txt）。学员打不开 md，发现 md 物料先转换再往下走。学员以手机为主的创作课例外：不做物料包，点子和示例直接写进手册的指令里（见 `creative-course.md`）。
 2. **数据闭环**：物料之间的数字互相对得上（会议记录说的数 = 数据表里的数）；演示用的乱数据用 Python 生成并校验合计，不手写；全部标注「虚构演示数据」。
 3. **绝不编数**：手册里的耗时、成绩、课堂数字一律留空（____）或用讲师的真实记录。
 4. **跨课伏笔**：上一节的「预估数」在下一节用真实数据揭晓；本节产出物是下节课的素材。
@@ -35,11 +35,14 @@ metadata:
 | 推到飞书 / Notion / 钉钉、更新课程页、传附件 | 发布线 | `references/publish.md`，再按平台读 `publish-feishu.md`、`publish-notion.md` 或 `publish-dingtalk.md` |
 | 做完顺手发出去、新课全套并发布 | 创作线 → 发布线 | 两边都读，中间必须过校对 |
 | 物料转 Word/Excel、重新打包 zip | 物料工具 | `handbook-writing.md` 的 Step 4 + `scripts/pack_materials.py` |
+| 课程是 AI 短视频、AI 图片、AI 漫剧这类"做出一个作品"的课 | 创作线（创作课变体） | 先读 `references/creative-course.md`，再按 `handbook-writing.md` 走 |
+| 手册里写了"修改建议"、要按用户批注改、要把一节课迭代成标品 | 改版线 | `references/iteration.md`；改动涉及创作课时同时读 `creative-course.md` |
+| 企业分享 / 政府赋能活动 / 内训开场课：讲者自己用的授课手册、案例算账、指令页的预制结果和截图、真实截图脱敏、PPT 不留空位 | 企业分享变体 | `references/enterprise-talk.md`，脚本在 `scripts/demo_assets/` |
 | 只问课程结构或方法建议 | 直接回答 | 按需读，不进流程 |
 
 用户只丢来一个课程方案、没说要做什么：按创作线走，先确认 `handbook-writing.md` Step 1 的四个决策。
 
-**参考案例**：`examples/AI夜校四节课/` 是四节真实上过的课（Word 周报、Excel 乱数据、PPT、飞书办公系统），每节有主手册、讲师卡、Win/Mac 物料包，另有推到 Notion 后的 `发布记录.json`。写新手册前读一节对齐结构、语气和颗粒度；不要照抄它的场景和数字。
+**参考案例**：`examples/AI夜校四节课/` 是四节真实上过的课（Word 周报、Excel 乱数据、PPT、飞书办公系统），每节有主手册、讲师卡、Win/Mac 物料包，另有推到 Notion 后的 `发布记录.json`。`examples/AI短视频第1课/` 是创作课变体，经过两轮用户批注改版。写新手册前读一节对齐结构、语气和颗粒度；不要照抄它的场景和数字。
 
 **课程文件夹**：用户指定了就用指定的；没指定就放 `python3 scripts/dei_workspace.py where` 打印的 `course` 目录下的 `<课程名>/`（默认是工作区 `05_成品/课程/`，用户可能在 config 的 `stages` 里改到了别处）。先运行 `python3 scripts/dei_workspace.py where` 确认工作区；报「还没有 dei 工作区」时，问用户放在哪里（给 2—3 个建议），确认后 `python3 scripts/dei_workspace.py init <路径>`；报「找不到」时说明哪个路径失效，不新建。Windows 上 `python3` 通常换成 `python`。
 
