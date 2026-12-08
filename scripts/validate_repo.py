@@ -162,6 +162,11 @@ def main() -> int:
             except SyntaxError as exc:
                 errors.append(f"{relative}: Python 语法错误 第 {exc.lineno} 行 {exc.msg}")
 
+    # 讲课体系的「道与法」在手册和 PPT 两个 Skill 里各放一份（各自能单独安装），必须一字不差
+    shared = [SKILLS / n / "references" / "principles.md" for n in ("dei-course", "dei-ppt")]
+    if all(p.is_file() for p in shared) and shared[0].read_bytes() != shared[1].read_bytes():
+        errors.append("dei-course 和 dei-ppt 的 references/principles.md 不一致（改一处要同步另一处）")
+
     if errors:
         print("校验未通过：")
         for error in errors:
