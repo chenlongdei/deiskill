@@ -24,3 +24,8 @@ skills/dei-daily-report/skills/policy/references/examples/
 # 模板例外
 !templates/*.xlsx
 !skills/*/templates/*.xlsx
+
+# dei-ppt 录屏工具本机编译产物
+**/demo_rec/frames2mp4
+**/demo_rec/grab
+**/demo_rec/peek

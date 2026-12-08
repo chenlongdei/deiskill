@@ -44,6 +44,11 @@ def doctor():
     need("渲染器（Keynote 或 LibreOffice，二选一）", keynote or lo, "macOS: brew install --cask libreoffice ｜ Windows: winget install TheDocumentFoundation.LibreOffice ｜ Linux: apt install libreoffice")
     fonts = font_check()
     need("思源黑体 Source Han Sans SC（或主题里指定的字体）", fonts, "下载 https://github.com/adobe-fonts/source-han-sans/releases（SC 子集），双击安装；或在内容文件 theme 里换成本机已有字体")
+    # 可选：Demo 自动录屏（scripts/demo_rec），缺了不影响出 PPT
+    try:
+        pw = os.path.isdir(os.path.join(NM, "playwright-core")) or any(os.path.isdir(os.path.join(d, "node_modules", "playwright")) for d in glob.glob(os.path.expanduser("~/.npm/_npx/*")))
+    except Exception: pw = False
+    print(("✅ " if pw and shutil.which("swiftc") else "➖ ") + "（可选）Demo 自动录屏：playwright-core + swiftc" + ("" if pw and shutil.which("swiftc") else f"\n   安装：cd \"{HERE}\" && npm install playwright-core ｜ macOS 自带 swiftc（xcode-select --install）"))
     return ok
 
 
@@ -85,7 +90,7 @@ def font_check():
 
 
 def generate(content, out, checkin=False):
-    env = dict(os.environ, DEI_PPT_ENGINE=os.path.join(HERE, "deck_engine.js"), DEI_PPT_NODE_MODULES=NM, NODE_PATH=NM)
+    env = dict(os.environ, DEI_PPT_ENGINE=os.path.join(HERE, "deck_engine.js"), DEI_PPT_BW=os.path.join(HERE, "bw_kit.js"), DEI_PPT_NODE_MODULES=NM, NODE_PATH=NM)
     content, out = os.path.abspath(content), os.path.abspath(out)
     args = ["node", content, out] + (["checkin"] if checkin else [])
     r = run(args, env=env, cwd=os.path.dirname(os.path.abspath(content)))
@@ -236,7 +241,7 @@ def main():
     ap.add_argument("--name", default="deck"); ap.add_argument("--checkin")
     ap.add_argument("--no-render", action="store_true"); ap.add_argument("--doctor", action="store_true")
     ap.add_argument("--handbook", help="学员手册（.md）：逐字核对指令、检查动手页有没有标章节")
-    ap.add_argument("--pdf", action="store_true", help="另存一份备用 PDF（需要 LibreOffice）")
+    ap.add_argument("--pdf", action="store_true", help="另存一份备用 PDF（macOS 用 Keynote，否则用 LibreOffice）")
     a = ap.parse_args()
     if a.doctor: sys.exit(0 if doctor() else 1)
     if not (a.content and a.outdir): ap.error("需要 <内容文件.js> <输出目录>")
@@ -253,10 +258,20 @@ def main():
         pngs, _ = render(out, os.path.join(a.outdir, "preview"), "")
         if pngs: contact(pngs, os.path.join(a.outdir, "preview"))
         if a.checkin: render(ck, os.path.join(a.outdir, "preview", "签到轮播"), "")
-    if a.pdf and find_soffice():
-        tmp = tempfile.mkdtemp(); r = run([find_soffice(), lo_profile(), "--headless", "--convert-to", "pdf", "--outdir", tmp, out])
-        pdfs = glob.glob(os.path.join(tmp, "*.pdf"))
-        if pdfs: shutil.move(pdfs[0], os.path.join(a.outdir, a.name + "（备用PDF）.pdf"))
+    if a.pdf:
+        pdf = os.path.join(os.path.abspath(a.outdir), a.name + "（备用PDF）.pdf")
+        if has_keynote():  # 有 Keynote 优先用它：和讲者看到的一致，也不用另装 LibreOffice
+            r = run(["osascript", "-e", f'''tell application "Keynote"
+  set d to open POSIX file "{os.path.abspath(out)}"
+  export d to POSIX file "{pdf}" as PDF with properties {{PDF image quality:Best, skipped slides:false}}
+  close d saving no
+end tell'''])
+            if r.returncode: print("Keynote 导出 PDF 失败：", r.stderr.strip()[:200])
+        elif find_soffice():
+            tmp = tempfile.mkdtemp(); r = run([find_soffice(), lo_profile(), "--headless", "--convert-to", "pdf", "--outdir", tmp, out])
+            pdfs = glob.glob(os.path.join(tmp, "*.pdf"))
+            if pdfs: shutil.move(pdfs[0], pdf)
+        else: print("没有 Keynote 也没有 LibreOffice，跳过备用 PDF")
     print("\n自查：" + ("全部通过" if not probs else f"{len(probs)} 处要看"))
     for p in probs: print("  - " + p)
 

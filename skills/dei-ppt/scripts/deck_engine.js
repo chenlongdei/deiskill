@@ -81,12 +81,12 @@ function createDeck(cfg = {}) {
   });
   pres.defineSlideMaster({
     title: "CONTENT", background: bg("content"),
-    objects: [...footerObj, { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 0.45, w: 11.7, h: 0.95, fontSize: 36, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } }],
+    objects: [...footerObj, { placeholder: { options: { name: "title", type: "title", x: 0.8, y: cfg.contentTitleY || 0.45, w: 11.7, h: 0.95, fontSize: 36, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } }],
     slideNumber,
   });
   pres.defineSlideMaster({
     title: "HANDS", background: bg("content"),
-    objects: [...footerObj, { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.15, w: 11.7, h: 0.95, fontSize: 36, fontFace: MED, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } }],
+    objects: [...footerObj, { placeholder: { options: { name: "title", type: "title", x: 0.8, y: cfg.handsTitleY || 1.15, w: 11.7, h: 0.95, fontSize: 36, fontFace: MED, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } }],
     slideNumber,
   });
   pres.defineSlideMaster({
@@ -98,6 +98,7 @@ function createDeck(cfg = {}) {
   // ---------- 分组与动画登记 ----------
   let n = 0, slideCount = 0, curGroup = null;
   const ANIMS = {}; // 幻灯片序号 → 动画步骤
+  const TRANS = {}, MASTERS = {}; // 幻灯片序号 → 页面过渡（add 的 opts.transition）、版式
   const oid = (s) => `${s}-${++n}`;
   const nm = (name) => (curGroup ? `grp:${curGroup}|${name}` : name);
   // grp(slide, "卡片1", () => { card(...); T(...); })：期间创建的元素打成一个组
@@ -114,7 +115,7 @@ function createDeck(cfg = {}) {
     slide.addShape(pres.shapes.ROUNDED_RECTANGLE, Object.assign({
       x, y, w, h, rectRadius: 0.12, fill: { color: C.background1, transparency: 10 },
       line: { color: C.accent6, width: 1 },
-      shadow: { type: "outer", color: theme.colors.accent1, opacity: 0.12, blur: 12, offset: 3, angle: 90 },
+      ...(theme.flat ? {} : { shadow: { type: "outer", color: theme.colors.accent1, opacity: 0.12, blur: 12, offset: 3, angle: 90 } }), // theme.flat = 平面卡片（黑白版）
     }, o, { objectName: nm(o.objectName || oid("card")) }));
   }
   function chip(slide, x, y, text, o = {}) {
@@ -179,7 +180,8 @@ function createDeck(cfg = {}) {
   function add(master, section, opts = {}) {
     if (!SECS.has(section)) { pres.addSection({ title: section }); SECS.add(section); }
     const s = pres.addSlide({ masterName: master, sectionTitle: section });
-    s._deiIdx = ++slideCount;
+    s._deiIdx = ++slideCount; MASTERS[slideCount] = master;
+    if (opts.transition !== undefined) TRANS[slideCount] = opts.transition;
     if (opts.hidden) s.hidden = true;
     if (opts.note) s.addNotes(opts.note);
     return s;
@@ -402,11 +404,15 @@ function createDeck(cfg = {}) {
         const hex = theme.colors[SCH[v] || v]; return hex ? `<a:srgbClr val="${hex.toUpperCase()}"/>` : m; }));
       const sm = name.match(/^ppt\/slides\/slide(\d+)\.xml$/);
       if (sm) {
+        if (opt.lift) x = liftBody(x, opt.lift);
         x = groupShapes(x);
         const steps = ANIMS[+sm[1]];
         if (steps && steps.length) x = addTiming(x, steps, name);
         // 3. 签到轮播：每页定时自动翻
         if (opt.loopMs && !x.includes("<p:transition")) x = x.replace("</p:clrMapOvr>", `</p:clrMapOvr><p:transition spd="slow" advTm="${opt.loopMs}"><p:fade/></p:transition>`);
+        // 4. 页面之间的过渡：write(out, { transition: { default: "fade", section: "push" } })；单页用 add(..., { transition: "none" | "fade" | "push" | "wipe" })
+        const idx = +sm[1], tr = opt.transition && (TRANS[idx] !== undefined ? TRANS[idx] : (MASTERS[idx] === "SECTION" || MASTERS[idx] === "COVER" ? (opt.transition.section || opt.transition.default) : opt.transition.default));
+        if (tr && tr !== "none" && !x.includes("<p:transition")) x = x.replace("</p:clrMapOvr>", `</p:clrMapOvr><p:transition spd="med">${TRANSITION_XML[tr] || TRANSITION_XML.fade}</p:transition>`);
       }
       zip.file(name, x);
     }
@@ -424,6 +430,17 @@ function createDeck(cfg = {}) {
 
   return { pres, C, theme, A, asset, EN, MED, T, card, chip, ph, progress, foot, pathRow, bullets, numbered, TT, add, grp, anim, oid, nm, P,
     setSteps: (s) => { STEPS = s; }, write };
+}
+
+// ---------- 后处理：正文整体上移（会场后排看不到屏幕下沿）----------
+// 只动标题下沿到页脚之间（1.3–6.9 英寸）的元素；页脚、页码、SOP 色块、进度条不动。
+// 在打组之前做：组的外框和子元素一起平移，相对位置不变。
+const TRANSITION_XML = { fade: "<p:fade/>", push: '<p:push dir="u"/>', wipe: '<p:wipe dir="r"/>', cover: '<p:cover dir="l"/>' };
+function liftBody(x, inch) {
+  const E = 914400, lo = 1.3 * E, hi = 6.9 * E, d = Math.round(inch * E);
+  return x.replace(/<a:(off|chOff) x="(-?\d+)" y="(-?\d+)"\/>/g, (m, tag, ox, oy) => {
+    const y = +oy; return y >= lo && y <= hi ? `<a:${tag} x="${ox}" y="${y - d}"/>` : m;
+  });
 }
 
 // ---------- 后处理：把 grp:名字| 前缀的元素包成 <p:grpSp> ----------
@@ -497,4 +514,4 @@ function addTiming(x, steps, name) {
   return x.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + timing);
 }
 
-module.exports = { createDeck, DEFAULT_THEME, groupShapes, addTiming };
+module.exports = { createDeck, DEFAULT_THEME, groupShapes, addTiming, liftBody };

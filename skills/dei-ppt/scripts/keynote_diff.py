@@ -9,6 +9,7 @@ from pptx import Presentation
 from pptx.util import Emu
 
 def export_key(key, out):
+    out = os.path.abspath(out)  # Keynote 只认绝对路径，相对路径会报 "Can't make missing value into type document"
     os.makedirs(os.path.join(out, 'img'), exist_ok=True)
     k = os.path.join(out, 'user.key'); shutil.copy(key, k)
     pp = os.path.join(out, 'user.pptx')
@@ -47,6 +48,7 @@ def dump(p):
     return out
 
 def main(old, new, out):
+    old, new, out = os.path.abspath(old), os.path.abspath(new), os.path.abspath(out)
     os.makedirs(out, exist_ok=True)
     if new.endswith('.key'): new = export_key(new, out)
     A, B = dump(old), dump(new)
