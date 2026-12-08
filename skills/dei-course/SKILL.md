@@ -37,6 +37,7 @@ metadata:
 | 物料转 Word/Excel、重新打包 zip | 物料工具 | `handbook-writing.md` 的 Step 4 + `scripts/pack_materials.py` |
 | 课程是 AI 短视频、AI 图片、AI 漫剧这类"做出一个作品"的课 | 创作线（创作课变体） | 先读 `references/creative-course.md`，再按 `handbook-writing.md` 走 |
 | 手册里写了"修改建议"、要按用户批注改、要把一节课迭代成标品 | 改版线 | `references/iteration.md`；改动涉及创作课时同时读 `creative-course.md` |
+| 企业分享 / 政府赋能活动 / 内训开场课：讲者自己用的授课手册、案例算账、指令页的预制结果和截图、真实截图脱敏、PPT 不留空位 | 企业分享变体 | `references/enterprise-talk.md`，脚本在 `scripts/demo_assets/` |
 | 只问课程结构或方法建议 | 直接回答 | 按需读，不进流程 |
 
 用户只丢来一个课程方案、没说要做什么：按创作线走，先确认 `handbook-writing.md` Step 1 的四个决策。
