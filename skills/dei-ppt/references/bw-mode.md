@@ -55,10 +55,6 @@
 - 视频放课程文件夹 `素材/`，封面图：`python3 scripts/video_thumbs.py ../素材 ../PPT/assets`。
 - 网上的原片（B 站等）：`yt-dlp -F <链接>` 看格式，视频、音频各下一次（国内站点不走代理），再用 `swiftc -O scripts/av_merge.swift -o av_merge && ./av_merge v.mp4 a.m4a out.mp4` 合成（不需要 ffmpeg）。不登录 B 站最高 480p，清单里注明。
 
-## 7. 交付后：同步手册到飞书
+## 7. 交付后：同步手册到在线文档
 
-讲者要「同步到飞书」时，按 dei-course 的 `references/publish-feishu.md` 走：
-
-- 手册里的 Obsidian 嵌入（`![[素材/x.png]]`）转成 `![](@./素材/x.png)`，视频转成 `<source path="@./素材/x.mp4"/>` 附件；删掉锚点、目录和「返回目录」；嵌入前后空一行。
-- 用 `lark-cli docs +create --as user --doc-format markdown --parent-token <AI夜校SOP 文件夹>`，链接写进课程文件夹 `发布记录.json`；之后小改用 `docs +update`（`block_insert_after` / `str_replace`）。
-- 不开公开分享，讲者要发学员时自己开。
+讲者要把手册连图片、视频一起同步到飞书等在线文档时，这件事归手册那边做（它的发布线有各平台的写法和 `发布记录.json`），PPT 这边不另写一套命令。

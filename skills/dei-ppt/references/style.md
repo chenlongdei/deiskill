@@ -48,6 +48,6 @@ Minimal flat vector spot illustration for a presentation slide, on a pure white 
 
 ## 截图
 
-- 网页截图：`Chrome --headless=new --window-size=1400,2000 --virtual-time-budget=8000 --screenshot`，然后裁出关键区域，加 1pt 灰色边框，页脚注明来源。
+- 网页截图：`Chrome --headless=new --window-size=1400,2000 --virtual-time-budget=8000 --screenshot`，然后裁出关键区域，做成圆角、不加描边（偏好 R16），页脚注明来源。
 - docx / xlsx 缩略图：`qlmanage -t -s 1600 <文件>`。
-- 软件操作截图由讲者实测后补；可以叠加红框、红箭头。
+- 需要讲者本机登录态的软件截图：先放用真实数据生成的中性样式结果图，讲者有真机截图再同名替换（偏好 R22）；可以叠加红框、红箭头。
