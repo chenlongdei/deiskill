@@ -8,7 +8,7 @@
 
 做的事：
   1. node 运行内容文件，生成 <name>.pptx（--checkin 时再生成一份自动循环的签到轮播）
-  2. 自查：每页有讲稿、动画目标都找到、没有 #/8 位色值、文字没有明显溢出风险
+  2. 自查：每页有讲稿、动画目标都找到、没有 #/8 位色值、文字没有明显溢出风险；估算讲完要多久（--minutes 给总时长时，超过 75% 报警）
   3. 渲染预览：macOS 有 Keynote 时用 Keynote（最接近讲者实际看到的），否则用 LibreOffice；
      隐藏页也出图，文件名带「_隐藏」
   4. 逐页讲稿.md（段落、页面文字、讲什么）+ 6 页一张的拼图 contact_*.png，供逐页目检
@@ -133,6 +133,36 @@ def check(pptx):
     return probs
 
 
+def mp4_seconds(blob):
+    """读 mp4 的 mvhd 盒子算时长（秒），读不出返回 0。"""
+    import struct
+    i = blob.find(b"mvhd")
+    if i < 4: return 0
+    ver = blob[i + 4]
+    try:
+        if ver == 1: scale, dur = struct.unpack(">IQ", blob[i + 24:i + 36])
+        else: scale, dur = struct.unpack(">II", blob[i + 16:i + 24])
+        return dur / scale if scale else 0
+    except Exception: return 0
+
+
+def estimate_minutes(pptx):
+    """讲完要多久：不隐藏页的讲稿字数 ÷ 220 字/分钟 + 嵌入视频时长。（括号里的动作提示不算字数）"""
+    from pptx import Presentation
+    prs = Presentation(pptx); chars = 0; video = 0.0
+    for sl in prs.slides:
+        if sl._element.get("show") == "0": continue
+        if sl.has_notes_slide:
+            t = re.sub(r"（[^）]*）|\([^)]*\)", "", sl.notes_slide.notes_text_frame.text)
+            chars += len(re.sub(r"\s", "", t))
+        for rel in sl.part.rels.values():
+            if "media" in rel.reltype or "video" in rel.reltype:
+                try:
+                    if rel.target_part.partname.endswith(".mp4"): video += mp4_seconds(rel.target_part.blob)
+                except Exception: pass
+    return chars / 220 + video / 60, chars, video
+
+
 def check_handbook(pptx, handbook):
     """内容从手册来：指令框的文字要在手册原文里逐字找得到；有进度条的动手页要标出手册章节。"""
     from pptx import Presentation
@@ -242,6 +272,7 @@ def main():
     ap.add_argument("--no-render", action="store_true"); ap.add_argument("--doctor", action="store_true")
     ap.add_argument("--handbook", help="学员手册（.md）：逐字核对指令、检查动手页有没有标章节")
     ap.add_argument("--pdf", action="store_true", help="另存一份备用 PDF（macOS 用 Keynote，否则用 LibreOffice）")
+    ap.add_argument("--minutes", type=float, help="这场课的总时长（分钟）：讲稿 + 视频超过它的 75%% 就报警（留两成多给寒暄、切屏和互动）")
     a = ap.parse_args()
     if a.doctor: sys.exit(0 if doctor() else 1)
     if not (a.content and a.outdir): ap.error("需要 <内容文件.js> <输出目录>")
@@ -251,6 +282,13 @@ def main():
     probs = warns + check(out)
     if a.handbook: probs += check_handbook(out, a.handbook)
     else: print("提示：没给 --handbook，跳过「指令和手册逐字一致」的核对")
+    try:
+        est, chars, vsec = estimate_minutes(out)
+        print(f"讲完约 {est:.0f} 分钟（讲稿 {chars} 字 ÷ 220 字/分钟 + 视频 {vsec / 60:.1f} 分钟，不含互动和隐藏页）")
+        if a.minutes and est > a.minutes * 0.75:
+            probs.append(f"时长超了：估算 {est:.0f} 分钟，超过 {a.minutes:.0f} 分钟的 75%（{a.minutes * 0.75:.0f} 分钟）。先砍页或转成隐藏备用页，保住收口")
+    except Exception as e:
+        print("时长估算跳过：", e)
     if a.checkin:
         ck = os.path.join(a.outdir, a.checkin + ".pptx"); generate(a.content, ck, checkin=True); probs += [f"[签到] {p}" for p in check(ck)]
     transcript(out, os.path.join(a.outdir, "逐页讲稿.md"), a.name)

@@ -47,7 +47,7 @@ metadata:
 | 什么时候用 | 讲者自己的课，政企、分享、方法课都用它；配色拿不准；讲者只给了口述大纲 | 讲者给了海报、主视觉或品牌色，并指定要用（沙龙、活动） | 讲者本人的课已不用（偏好 R12）；只在别人指定要白底红时用 |
 | 风格 | 纯黑白灰，圆角、无描边，章节页黑底白字，强调靠字重，logo 必上 | 从主题图取色，配渐变背景；logo 照搬原样 | 白底黑字，强调色红 E60012 |
 | 引擎 | `deck_engine.js` + `scripts/mono_kit.js` | `scripts/deck_engine.js`（Node + pptxgenjs） | `scripts/deck_engine.py`（Python） |
-| 一条命令 | `python3 scripts/build.py <内容文件>.js <PPT 目录> --name <文件名> [--pdf]` | 同左，可加 `--checkin 签到轮播` | `python3 <内容文件>.py <PPT 目录>` |
+| 一条命令 | `python3 scripts/build.py <内容文件>.js <PPT 目录> --name <文件名> --minutes <总分钟> [--pdf]` | 同左，可加 `--checkin 签到轮播` | `python3 <内容文件>.py <PPT 目录>` |
 | 规范 | `references/mono-mode.md` | `references/theme-mode.md` | `references/style.md` |
 | 模板 | `templates/mono_deck_template.js` | `templates/theme_deck_template.js` | `examples/` 里的内容文件 |
 
@@ -122,10 +122,10 @@ python3 scripts/poster_theme.py logo <图> <x0,y0,x1,y1> <输出.png>   # 从海
 ### Step 5 生成与自查
 
 ```bash
-python3 scripts/build.py <内容文件>.js <课程文件夹>/PPT --name "<文件名>" --checkin 签到轮播 --pdf
+python3 scripts/build.py <内容文件>.js <课程文件夹>/PPT --name "<文件名>" --minutes <总分钟> --checkin 签到轮播 --pdf
 ```
 
-脚本会自查三件事：每页有讲稿、文字没有溢出风险、动画目标都找得到。然后用 Keynote（没有就用 LibreOffice）渲染出 `preview/`，隐藏页也出图，文件名带「_隐藏」；再拼出 `contact_*.png`，最后写 `逐页讲稿.md`。
+脚本会自查：每页有讲稿、文字没有溢出风险、动画目标都找得到；并估算讲完要多久（讲稿字数 ÷ 220 字/分钟 + 视频时长）。**给了 `--minutes` 时，估算超过总时长的 75% 就报警**：先砍页或转成隐藏备用页，再在关键页讲稿第一行写钟点跳页，保住收口。然后用 Keynote（没有就用 LibreOffice）渲染出 `preview/`，隐藏页也出图，文件名带「_隐藏」；再拼出 `contact_*.png`，最后写 `逐页讲稿.md`。
 
 **逐张看 contact 拼图**，按 `theme-mode.md` §7 验收：
 
