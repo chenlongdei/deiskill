@@ -103,14 +103,14 @@
 |---|---|---|
 | `> 💡 xxx`（技巧提示） | `<callout icon="💡" color="yellow_bg">` | 前后空行 |
 | `> ⚠️ xxx`（注意/安全底线） | `<callout icon="⚠️" color="orange_bg">` 或 `red_bg`（铁律用红） | 安全底线=红，一般注意=橙 |
-| `> 📌 xxx`（讲师提醒） | `<callout icon="📌" color="blue_bg">` | |
+| `> 📌 xxx`（讲师提醒） | 只在发布讲师卡时用 `<callout icon="📌" color="blue_bg">` | **学员手册里不该出现**；发现了先移到讲师卡再发布 |
 | `> 🗣️ xxx`（金句引用） | `<callout icon="🗣️" color="blue_bg">` | |
 | `> 🤔 xxx`（设问/思考） | `<callout icon="🤔" color="brown_bg">` | |
 | `> 🎁/🎉 xxx`（彩蛋/福利） | `<callout icon="🎁" color="purple_bg">` | |
 | 附件下载说明 | `<callout icon="📦" color="green_bg">` | 置于页面最顶 |
 | 一句话导语 | `<callout icon="🎯" color="blue_bg">`（第1节）/ `green_bg`（第2节） | 标题+卖点两行 |
 | 原文链接（飞书等） | `<callout icon="🔗" color="gray_bg">` | md 链接放 callout 内 |
-| 90 分钟节奏表等长表格 | `<toggle heading="h3">标题\n\n表格\n</toggle>` | 折叠收纳，标题与表间空行 |
+| 长表格（如课后作业表、积分预算表） | `<toggle heading="h3">标题\n\n表格\n</toggle>` | 折叠收纳，标题与表间空行；课堂节奏表属于讲师卡，不进学员手册 |
 | 指令/提示词（``` 围栏） | 三反引号代码块原样保留 | 学员一键复制；含三反引号内容时外层用四反引号 |
 | md 管道表格 | 原生管道表格 | 表头行上下必须空行 |
 | `- [ ] xxx` 自评清单 | 原样保留（Notion 原生 to-do） | |
