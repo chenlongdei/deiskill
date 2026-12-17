@@ -20,7 +20,7 @@ metadata:
 - 页面顺序就是讲者自己说话的顺序。
 - 图和截图都是真的。
 - 讲稿已经写进演讲者备注。
-- 卡片和它上面的字打成组；入场动画只写能在 Keynote 里正常显示的渐变、移动，页面过渡不加，讲者在 Keynote 里接着加。
+- 卡片和它上面的字打成组；入场动画和页面过渡都不写（偏好 R20：生成的动画在 Keynote 里播放效果差），讲者需要时在 Keynote 里自己加。
 
 ## 铁律
 
@@ -65,6 +65,8 @@ Windows 上把命令里的 `python3` 换成 `python`。命令都相对本 Skill 
 
 ### Step 0 弄清楚四件事（缺哪项问哪项，一次问清）
 
+先在用户工作区找这个场合的约束卡（文件名含「约束卡」），有就先读：讲者、听众、设备、版式这些卡里写过的不再问，卡里没有的再问。
+
 - **手册在哪（必需）**：学员手册、方案或逐字稿，这是 PPT 的内容来源。讲者只给口述大纲也算：原文存成 `大纲_原文.md`，一条不删，只另加章节页、小结、总结和提问答疑（`mono-mode.md` §3）。先通读手册，列出「章节 → 页面」对照表（哪一节出哪几页、哪些指令要上屏），后面逐页写的时候照着这张表。没有手册就停下来要。
 - **讲给谁**：单位、听众构成、时长。这决定案例往哪个行业靠、出多少页（90 分钟大约 60 页；一个小时的实操大约 40 页正片，另加隐藏备用页）。
 - **讲者是谁**：先找讲者个人介绍库里的 `讲台素材/讲者介绍.json`（logo、照片、人物页、项目卡），有就整块用，按听众生熟伸缩（偏好 R34）；没有再从个人案例库取，都没有就问。另外问清他平时用哪些工具：方法页写讲者自己的工具链。
@@ -106,7 +108,7 @@ python3 scripts/poster_theme.py logo <图> <x0,y0,x1,y1> <输出.png>   # 从海
 
 ### Step 4 逐页写内容文件
 
-- **主题版**：把 `templates/theme_deck_template.js` 复制到 `<课程文件夹>/_scripts/<项目>_deck.js`。优先用页面模板 `D.P.*`；自定义页用小部件拼，卡片用 `grp()` 打组，用 `anim()` 加动画（节奏见 `theme-mode.md` §5）。
+- **主题版**：把 `templates/theme_deck_template.js` 复制到 `<课程文件夹>/_scripts/<项目>_deck.js`。优先用页面模板 `D.P.*`；自定义页用小部件拼，卡片用 `grp()` 打组，动画默认不加（偏好 R20），讲者明确要时才用 `anim()`（节奏见 `theme-mode.md` §5）。
 - **白底版**：复制 `examples/` 里的 `deck_content.py`，开头写 `from deck_engine import *`。
 - **黑白版**：把 `templates/mono_deck_template.js` 复制过去。页面用 `mono_kit.js` 的组件拼：有真图时优先 `artCover` / `artSection` / `posterRow` / `proof` / `instrPage`（`instrRows` 满宽指令、`say` 一句话指令）/ `items` / `icon` / `video`；手册指令用 `K.handbook()` 逐字读；另有 `cover` / `section` / `hero` / `wall` / `evidence` / `guess` / `guessCards` / `reveal` / `stairs` / `linkPage` / `promptPage` / `summary` / `qa`，自定义卡片用 `card` / `bigCard` / `flow` / `steps`，坐标起点一律用 `V(主体总高)` 垂直居中。要放的截图先用 `scripts/shot.py` 截好、做圆角；截不到的 `pic()` 会自动变占位框。
 
@@ -156,7 +158,7 @@ python3 scripts/build.py <内容文件>.js <课程文件夹>/PPT --name "<文件
 另外提醒讲者两件事：
 
 - 会场电脑要装思源黑体，或者直接放备用 PDF。
-- 入场动画只写了简单的渐变、移动，页面过渡没加，在 Keynote 里可以继续加。
+- 没有写动画和页面过渡，需要的话在 Keynote 里自己加。
 
 ### Step 7 学讲者的改稿（讲者交回改版时）
 
@@ -187,7 +189,7 @@ python3 scripts/keynote_diff.py <生成版.pptx> <改版.key或.pptx> <输出目
 <课程文件夹>/
 ├── _scripts/<项目>_deck.js|py   内容文件（唯一源）
 └── PPT/
-    ├── <名称>.pptx               可编辑，带讲稿、分组和动画
+    ├── <名称>.pptx               可编辑，带讲稿和分组
     ├── 签到轮播.pptx             主题版：每页 15 秒自动翻，循环播放
     ├── <名称>（备用PDF）.pdf
     ├── 逐页讲稿.md

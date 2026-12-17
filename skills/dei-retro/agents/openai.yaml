@@ -1,0 +1,6 @@
+interface:
+  display_name: "dei-retro 对话复盘"
+  short_description: "每周或每月翻一遍你和 AI 的全部对话，找出第一遍没说清、反复返工的地方，改在源头"
+  default_prompt: "使用 $dei-retro：复盘一下我最近 7 天和 AI 的对话，看看我下指令有哪些可以提升的，和上一期比有没有进步。"
+policy:
+  allow_implicit_invocation: true

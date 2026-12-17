@@ -180,6 +180,17 @@
       ],
       "first_prompt": "这是这几场活动的现场素材和官方推文，帮我剪一条回顾片，先给我看素材清单和剪辑方案",
       "quick_needs": "Python 3.9+（numpy、pillow、librosa）、ffmpeg、whisper.cpp 和模型、Node.js、Chrome；可选 ElevenLabs key、Antigravity CLI"
+    },
+    {
+      "name": "dei-retro",
+      "layer": "process",
+      "summary": "对话复盘：每周 / 每月翻一遍你和 AI Agent 的全部对话，找出第一遍没说清、反复返工的地方，和上期对比，把结论改在源头（词典、约束卡、规则文件），可出分享版",
+      "install": "default",
+      "requires": [
+        "Python 3.9+"
+      ],
+      "first_prompt": "复盘一下我最近 7 天和 AI 的对话，看看我下指令有哪些可以提升的",
+      "quick_needs": "Python 3.9+；不用账号"
     }
   ]
 }

@@ -59,6 +59,7 @@ metadata:
 | 把门店素材和口播剪成引流短视频（抖音本地生活 9.9 风格）、改配音音效 BGM 再出一版 | `dei-shop-video` | SKILL.md Step 0 | Python、ffmpeg、Node.js、Chrome；ElevenLabs key（配音、核对、音效）；BGM 要用户自己在 Pixabay 点下载 |
 | 把自己录的真人口播剪成竖屏成片（删停顿口误、字幕、图解、音效配乐）、按看片意见改、剪完听审 | `dei-talking-head` | SKILL.md Step 0 | Python（jieba、numpy、soundfile）、ffmpeg、whisper.cpp 和模型、Node.js、Chrome；可选 ElevenLabs key、Antigravity CLI（Gemini 听审，上传前要问用户） |
 | 把一场或几场活动（课程、沙龙、夜校、比赛）的现场素材剪成回顾片 / 混剪，出竖版和封面、按看片意见改 | `dei-event-recap` | SKILL.md Step 0 | Python（numpy、pillow、librosa）、ffmpeg、whisper.cpp 和模型、Node.js、Chrome；可选 ElevenLabs key（旁白）、Antigravity CLI（Gemini 看片，上传前要问用户） |
+| 复盘自己和 AI 的对话（每周 / 每月）：哪些需求没说清、哪里反复返工、和上期比有没有进步，改进词典 / 约束卡 / 规则文件，或出一份分享版 | `dei-retro` | SKILL.md Step 0 | 只要 Python；读本机 Claude Code、Codex 对话记录 |
 | 一个概念说不清 | `dbs-deconstruct` | — | 不用配置 |
 | 诊断一门生意 | `dbs-diagnosis` | — | 不用配置 |
 | 一篇一篇系统学一个课题 | `dbs-learning` | — | 不用配置 |
